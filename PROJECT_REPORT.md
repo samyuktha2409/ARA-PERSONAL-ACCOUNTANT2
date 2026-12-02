@@ -18,7 +18,7 @@
 ---
 
 ## 2. GitHub Link for the Project
-- **Repository URL:** `[Insert your GitHub repository URL here — no .git/config remote was configured in the local project folder]`
+- **Repository URL:** https://github.com/samyuktha2409/ARA-PERSONAL-ACCOUNTANT2/tree/main
 
 ---
 
