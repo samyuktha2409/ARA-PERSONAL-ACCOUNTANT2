@@ -18,7 +18,7 @@
 ---
 
 ## 2. GitHub Link for the Project
-- **Repository URL:** https://github.com/samyuktha2409/ARA-PERSONAL-ACCOUNTANT2/tree/main
+- **Repository URL:** https://github.com/samyuktha2409/ARA-PERSONAL-ACCOUNTANT2
 
 ---
 
@@ -123,20 +123,33 @@ The platform is organized into 10 functional and DevOps test-case modules implem
 
 ## 7. Output Screenshots
 
-> Live browser screenshots were not captured automatically in this report because the application server must be started locally in `c:\projects\ARA_OFFLINE`. After running `python app.py` and opening `http://127.0.0.1:5000` (and clicking **Load Demo Data** after registering), capture and paste your screenshots into the placeholders below:
+### 7.1 User Registration Screen (Module 1)
+![User Registration Screen](screenshots/01_register.png)
 
-1. **User Registration & Login Screen**
-   - *Placeholder:* `[Insert screenshot of Sign In / Register screen]`
-2. **Analytics Dashboard (Midnight Emerald Theme — KPIs, Donut Chart, Budget Bar Chart & 6-Month Trend)**
-   - *Placeholder:* `[Insert screenshot of Analytics Dashboard tab]`
-3. **Transactions & CSV Upload Tab (Auto-Categorization & History Table)**
-   - *Placeholder:* `[Insert screenshot of Transactions tab]`
-4. **Budgets & Exceeded Alerts Tab (Variance Table & Active Danger/Warning Alerts)**
-   - *Placeholder:* `[Insert screenshot of Budgets & Alerts tab]`
-5. **Subscriptions & Potential Savings Recommendations Tab**
-   - *Placeholder:* `[Insert screenshot of Subscriptions & Savings tab]`
-6. **Automated Test Suite Execution Output (`python -m unittest discover -s tests -v`)**
-   - *Placeholder:* `[Insert screenshot of terminal showing all 10 unit/integration test cases passing]`
+### 7.2 User Sign In Screen (Module 1)
+![User Sign In Screen](screenshots/02_signin.png)
+
+### 7.3 Financial Profile & Preferences (Module 1)
+![Financial Profile and Preferences](screenshots/03_financial_profile.png)
+
+### 7.4 Transaction Entry, Auto-Categorization & CSV Upload (Modules 2 & 3)
+![Record Transaction and CSV Upload](screenshots/04_transactions_upload.png)
+
+### 7.5 Transaction History Across All 5 Categories & Recurring Tags (Modules 2, 3 & 4)
+![Transaction History Table](screenshots/05_transaction_history.png)
+
+### 7.6 Analytics Dashboard — KPIs, Category Donut & Budget vs Actual Bar Chart (Modules 5, 6, 8 & 10)
+![Analytics Dashboard Top View](screenshots/06_analytics_dashboard.png)
+
+### 7.7 Budgets & Automated Exceeded Alerts (Modules 6 & 8)
+![Budgets and Alerts Tab](screenshots/07_budgets_alerts.png)
+
+### 7.8 Recurring Subscriptions & Potential Savings Recommendations (Modules 4 & 9)
+![Subscriptions and Savings Tab](screenshots/08_subscriptions_savings.png)
+
+### 7.9 Remaining Screenshots to Capture for 100% Module Coverage
+- **Lower Analytics Dashboard (Modules 5 & 7):** Scroll down on the **Analytics Dashboard** tab to capture the **6-Month Expenditure Trend**, **Monthly Expenditure Summary** card, **Unusual Spending Patterns** (outliers & duplicate charges), and **Spend Forecast / Can I Afford It?**.
+- **Automated DevOps Test Suite Output (Test Cases 1–10):** `[Insert screenshot of terminal running python -m unittest discover -s tests -v]`
 
 ---
 
