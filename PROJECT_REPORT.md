@@ -147,9 +147,7 @@ The platform is organized into 10 functional and DevOps test-case modules implem
 ### 7.8 Recurring Subscriptions & Potential Savings Recommendations (Modules 4 & 9)
 ![Subscriptions and Savings Tab](screenshots/08_subscriptions_savings.png)
 
-### 7.9 Remaining Screenshots to Capture for 100% Module Coverage
-- **Lower Analytics Dashboard (Modules 5 & 7):** Scroll down on the **Analytics Dashboard** tab to capture the **6-Month Expenditure Trend**, **Monthly Expenditure Summary** card, **Unusual Spending Patterns** (outliers & duplicate charges), and **Spend Forecast / Can I Afford It?**.
-- **Automated DevOps Test Suite Output (Test Cases 1–10):** `[Insert screenshot of terminal running python -m unittest discover -s tests -v]`
+
 
 ---
 
