@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="manifest" href="/static/manifest.json">
+
+<meta name="theme-color" content="#111111">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ARA - Your Personal Accountant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .suggest-button {
+            background: #5b5bd6;
+            margin-top: 10px;
+        }
+
+        .suggest-button:hover {
+            background: #4747b8;
+        }
+
+        #message,
+        #budgetMessage {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #categorySuggestion {
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f1f1f1;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 30px 0;
+        }
+
+        .total-box {
+            background: #f1f1f1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .expense-item {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .expense-amount {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .category-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+
+        .recommendation {
+            background: #fff7d6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .budget-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .budget-card p {
+            font-size: 16px;
+            margin: 12px 0;
+        }
+
+        .afford-box {
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .afford-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .safe {
+            background: #e8f7e8;
+        }
+
+        .warning {
+            background: #fff4d6;
+        }
+
+        .danger {
+            background: #ffe5e5;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+        }
+
+
+        .dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}.dashboard-card{background:#f7f7f7;padding:20px;border-radius:12px;text-align:center;border:1px solid #e5e5e5}.card-icon{font-size:30px;margin-bottom:8px}.card-title{font-size:14px;color:#666;margin-bottom:8px}.card-value{font-size:24px;font-weight:bold}.chart-container{margin-top:20px}.chart-row{margin-bottom:15px}.chart-label{display:flex;justify-content:space-between;margin-bottom:5px;font-size:14px}.chart-bar-background{width:100%;height:22px;background:#eeeeee;border-radius:10px;overflow:hidden}.chart-bar{height:100%;background:#5b5bd6;border-radius:10px;transition:width .5s ease}.prediction-card{background:#f7f7f7;padding:20px;border-radius:12px;margin-top:20px;border:1px solid #e5e5e5}.prediction-item{background:white;padding:14px;margin-top:10px;border-radius:8px}.prediction-recommendation{margin-top:20px;padding:18px;border-radius:10px;background:#fff7d6;font-weight:bold;text-align:center}.prediction-safe{background:#e8f7e8}.prediction-danger{background:#ffe5e5}@media(max-width:600px){.dashboard-grid{grid-template-columns:1fr}}
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
+
+    <h1>💰 ARA</h1>
+
+    <p class="subtitle">
+        Your Personal Accountant
+    </p>
+
+
+    <!-- ================================= -->
+    <!-- ADD EXPENSE -->
+    <!-- ================================= -->
+
+    <h2>➕ Add Expense</h2>
+
+    <form id="expenseForm">
+
+        <label for="amount">
+            Amount (₹)
+        </label>
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="1"
+            step="0.01"
+            required
+        >
+
+
+        <label for="category">
+            Category
+        </label>
+
+        <select id="category">
+
+            <option value="Other">
+                Other
+            </option>
+
+            <option value="Food">
+                Food
+            </option>
+
+            <option value="Travel">
+                Travel
+            </option>
+
+            <option value="Education">
+                Education
+            </option>
+
+            <option value="Shopping">
+                Shopping
+            </option>
+
+            <option value="Entertainment">
+                Entertainment
+            </option>
+
+            <option value="Health">
+                Health
+            </option>
+
+        </select>
+
+
+        <label for="description">
+            Description
+        </label>
+
+        <input
+            type="text"
+            id="description"
+            placeholder="Example: Had biryani for lunch"
+        >
+
+
+        <button
+            type="button"
+            class="suggest-button"
+            onclick="suggestCategory()"
+        >
+            🤖 Suggest Category
+        </button>
+
+
+        <p id="categorySuggestion">
+        </p>
+
+
+        <button type="submit">
+            ➕ Add Expense
+        </button>
+
+    </form>
+
+
+    <p id="message"></p>
+
+
+    <!-- ================================= -->
+    <!-- SPENDING SUMMARY -->
+    <!-- ================================= -->
+
+    <hr>
+
+    <h2>📊 Spending Summary</h2>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card"><div class="card-icon">💰</div><div class="card-title">Monthly Budget</div><div class="card-value">₹<span id="dashBudget">0.00</span></div></div>
+        <div class="dashboard-card"><div class="card-icon">💸</div><div class="card-title">Spent This Month</div><div class="card-value">₹<span id="dashSpent">0.00</span></div></div>
+        <div class="dashboard-card"><div class="card-icon">💵</div><div class="card-title">Remaining</div><div class="card-value">₹<span id="dashRemaining">0.00</span></div></div>
+        <div class="dashboard-card"><div class="card-icon">📅</div><div class="card-title">Daily Limit</div><div class="card-value">₹<span id="dashDaily">0.00</span></div></div>
+    </div>
+
+    <div class="total-box">
+
+        Total Spent:
+
+        ₹<span id="total">
+            0.00
+        </span>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- RECENT EXPENSES -->
+    <!-- ================================= -->
+
+    <h2>🧾 Recent Expenses</h2>
+
+    <div id="expenseList">
+
+        <p class="empty">
+            No expenses yet.
+        </p>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- MONTHLY BUDGET -->
+    <!-- ================================= -->
+
+    <hr>
+
+    <h2>🎯 Monthly Budget</h2>
+
+    <form id="budgetForm">
+
+        <label for="budget">
+
+            Set Monthly Budget (₹)
+
+        </label>
+
+        <input
+            type="number"
+            id="budget"
+            placeholder="Example: 10000"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <button type="submit">
+
+            🎯 Set Budget
+
+        </button>
+
+        <button
+            type="button"
+            onclick="resetBudget()"
+            style="
+                margin-top: 10px;
+                background: #555;
+            "
+        >
+            🔄 Reset Budget
+        </button>
+
+    </form>
+
+
+    <p id="budgetMessage"></p>
+
+
+    <div class="budget-card">
+
+        <p>
+
+            <strong>
+                💰 Monthly Budget:
+            </strong>
+
+            ₹<span id="budgetAmount">
+                0.00
+            </span>
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                💸 Spent This Month:
+            </strong>
+
+            ₹<span id="budgetSpent">
+                0.00
+            </span>
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                💵 Remaining:
+            </strong>
+
+            ₹<span id="budgetRemaining">
+                0.00
+            </span>
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                📊 Budget Used:
+            </strong>
+
+            <span id="budgetPercentage">
+                0
+            </span>%
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                📅 Days Remaining:
+            </strong>
+
+            <span id="daysRemaining">
+                0
+            </span>
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                💳 Recommended Daily Limit:
+            </strong>
+
+            ₹<span id="dailyLimit">
+                0.00
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- CAN I AFFORD IT -->
+    <!-- ================================= -->
+
+    <hr>
+
+    <h2>💭 Can I Afford It?</h2>
+
+    <p>
+
+        Enter an amount and ARA will analyze
+        your current budget and give you a
+        spending recommendation.
+
+    </p>
+
+
+    <div class="afford-box">
+
+        <form id="affordForm">
+
+            <label for="affordAmount">
+
+                How much do you want to spend? (₹)
+
+            </label>
+
+
+            <input
+                type="number"
+                id="affordAmount"
+                placeholder="Example: 500"
+                min="1"
+                step="0.01"
+                required
+            >
+
+
+            <button type="submit">
+
+                🔍 Check With ARA
+
+            </button>
+
+        </form>
+
+
+        <div id="affordResult">
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- SPENDING ANALYSIS -->
+    <!-- ================================= -->
+
+    <hr>
+
+    <h2>🤖 Spending Analysis</h2>
+
+
+    <div id="analysis">
+
+        <p class="empty">
+
+            Analyzing your spending...
+
+        </p>
+
+    </div>
+
+
+    <hr>
+
+    <h2>🔮 ARA Spending Prediction</h2>
+
+    <div class="prediction-card">
+        <p>ARA predicts your expected monthly spending based on your current spending pattern.</p>
+        <div class="prediction-item"><strong>💸 Spent So Far:</strong> ₹<span id="predictionSpent">0.00</span></div>
+        <div class="prediction-item"><strong>📊 Average Daily Spending:</strong> ₹<span id="predictionAverage">0.00</span></div>
+        <div class="prediction-item"><strong>📅 Days Remaining:</strong> <span id="predictionDays">0</span></div>
+        <div class="prediction-item"><strong>🔮 Predicted Monthly Spending:</strong> ₹<span id="predictionTotal">0.00</span></div>
+        <div class="prediction-item"><strong>🎯 Monthly Budget:</strong> ₹<span id="predictionBudget">0.00</span></div>
+        <div id="predictionRecommendation" class="prediction-recommendation">🤖 Analyzing your spending...</div>
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+// ========================================
+// ADD EXPENSE
+// ========================================
+
+document
+    .getElementById("expenseForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const amount =
+                document
+                .getElementById("amount")
+                .value;
+
+
+            const category =
+                document
+                .getElementById("category")
+                .value;
+
+
+            const description =
+                document
+                .getElementById("description")
+                .value;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/add-expense",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                amount: amount,
+
+                                category: category,
+
+                                description:
+                                    description
+
+                            })
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                document
+                    .getElementById("message")
+                    .innerText =
+                    result.message;
+
+
+                if (response.ok) {
+
+                    document
+                        .getElementById(
+                            "expenseForm"
+                        )
+                        .reset();
+
+                    document
+                        .getElementById(
+                            "category"
+                        )
+                        .value = "Other";
+
+                    document
+                        .getElementById(
+                            "categorySuggestion"
+                        )
+                        .innerText = "";
+
+                    loadExpenses();
+
+                    loadAnalysis();
+
+                    loadBudget();
+
+                    loadPrediction();
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                document
+                    .getElementById("message")
+                    .innerText =
+                    "Something went wrong.";
+
+            }
+
+        }
+    );
+
+
+
+// ========================================
+// SUGGEST CATEGORY
+// ========================================
+
+async function suggestCategory() {
+
+    const description =
+        document
+        .getElementById("description")
+        .value
+        .trim();
+
+
+    const suggestion =
+        document
+        .getElementById(
+            "categorySuggestion"
+        );
+
+
+    if (!description) {
+
+        suggestion.innerText =
+            "⚠️ Please enter a description first.";
+
+        return;
+    }
+
+
+    suggestion.innerText =
+        "🤖 ARA is analyzing...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/categorize",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        description:
+                            description
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            suggestion.innerText =
+                data.message ||
+                "❌ Could not categorize the expense.";
+
+            return;
+        }
+
+
+        // Automatically select the category
+        document
+            .getElementById("category")
+            .value =
+            data.category;
+
+
+        suggestion.innerText =
+            `🤖 ARA suggests: ${data.category} (${data.confidence}% confidence)`;
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Category suggestion error:",
+            error
+        );
+
+
+        suggestion.innerText =
+            "❌ Unable to connect to ARA.";
+
+    }
+
+}
+
+
+
+// ========================================
+// LOAD EXPENSES
+// ================//
+// ========================================
+// LOAD EXPENSES
+// ========================================
+
+async function loadExpenses() {
+
+    try {
+
+        const response = await fetch("/expenses");
+
+        const expenses = await response.json();
+
+        const expenseList =
+            document.getElementById("expenseList");
+
+        const totalElement =
+            document.getElementById("total");
+
+
+        if (expenses.length === 0) {
+
+            expenseList.innerHTML =
+                '<p class="empty">No expenses yet.</p>';
+
+            totalElement.innerText = "0.00";
+
+            return;
+        }
+
+
+        let total = 0;
+
+        expenseList.innerHTML = "";
+
+
+        expenses.forEach(expense => {
+
+            total += Number(expense.amount);
+
+
+            const item =
+                document.createElement("div");
+
+            item.className = "expense-item";
+
+
+            item.innerHTML = `
+
+                <div class="expense-amount">
+                    ₹${Number(expense.amount).toFixed(2)}
+                </div>
+
+                <div>
+                    <strong>Category:</strong>
+                    ${expense.category}
+                </div>
+
+                <div>
+                    <strong>Description:</strong>
+                    ${expense.description || "No description"}
+                </div>
+
+                <small>
+                    ${expense.date}
+                </small>
+
+                <div style="
+                    margin-top: 12px;
+                    display: flex;
+                    gap: 10px;
+                ">
+
+                    <button
+                        type="button"
+                        onclick="editExpense(${expense.id})"
+                        style="
+                            padding: 8px 14px;
+                            cursor: pointer;
+                        "
+                    >
+                        ✏️ Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="deleteExpense(${expense.id})"
+                        style="
+                            padding: 8px 14px;
+                            cursor: pointer;
+                        "
+                    >
+                        🗑️ Delete
+                    </button>
+
+                </div>
+
+            `;
+
+
+            expenseList.appendChild(item);
+
+        });
+
+
+        totalElement.innerText =
+            total.toFixed(2);
+
+
+    } catch (error) {
+
+        console.error(
+            "Error loading expenses:",
+            error
+        );
+
+    }
+}
+
+
+// ========================================
+// EDIT EXPENSE
+// ========================================
+
+async function editExpense(id) {
+
+    try {
+
+        const response = await fetch("/expenses");
+        const expenses = await response.json();
+
+        const expense = expenses.find(
+            item => Number(item.id) === Number(id)
+        );
+
+        if (!expense) {
+            alert("Expense not found.");
+            return;
+        }
+
+        const newAmount = prompt(
+            "Enter new amount (₹):",
+            expense.amount
+        );
+
+        if (newAmount === null) {
+            return;
+        }
+
+        const amount = Number(newAmount);
+
+        if (!amount || amount <= 0) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+
+        const newDescription = prompt(
+            "Enter new description:",
+            expense.description || ""
+        );
+
+        if (newDescription === null) {
+            return;
+        }
+
+        const newCategory = prompt(
+            "Enter category (Food, Travel, Education, Shopping, Entertainment, Health, Other):",
+            expense.category
+        );
+
+        if (newCategory === null) {
+            return;
+        }
+
+        const allowedCategories = [
+            "Food",
+            "Travel",
+            "Education",
+            "Shopping",
+            "Entertainment",
+            "Health",
+            "Other"
+        ];
+
+        const category = allowedCategories.find(
+            item =>
+                item.toLowerCase() ===
+                newCategory.trim().toLowerCase()
+        );
+
+        if (!category) {
+            alert("Invalid category.");
+            return;
+        }
+
+        const updateResponse = await fetch(
+            `/edit-expense/${id}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    amount: amount,
+                    category: category,
+                    description: newDescription
+                })
+            }
+        );
+
+        const result = await updateResponse.json();
+
+        alert(result.message);
+
+        if (updateResponse.ok) {
+            loadExpenses();
+            loadAnalysis();
+            loadBudget();
+            loadPrediction();
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Error editing expense:",
+            error
+        );
+
+        alert(
+            "Something went wrong while editing."
+        );
+
+    }
+}
+
+
+// ========================================
+// DELETE EXPENSE
+// ========================================
+
+async function deleteExpense(id) {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to delete this expense?"
+        );
+
+
+    if (!confirmDelete) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/delete-expense/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        alert(result.message);
+
+
+        if (response.ok) {
+
+            loadExpenses();
+
+            loadAnalysis();
+
+            loadBudget();
+
+            if (typeof loadPrediction === "function") {
+                loadPrediction();
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Something went wrong while deleting."
+        );
+
+    }
+}
+
+
+// ========================================
+// LOAD SPENDING ANALYSIS
+// ========================================
+
+async function loadAnalysis() {
+
+    try {
+
+        const response =
+            await fetch("/analysis");
+
+
+        const data =
+            await response.json();
+
+
+        const analysis =
+            document.getElementById(
+                "analysis"
+            );
+
+
+        if (data.total === 0) {
+
+            analysis.innerHTML =
+                '<p class="empty">' +
+                'Add expenses to get ' +
+                'spending insights.' +
+                '</p>';
+
+
+            return;
+
+        }
+
+
+        let html = `
+
+            <div class="total-box">
+
+                Total Spending:
+
+                ₹${data.total.toFixed(2)}
+
+            </div>
+
+
+            <h3>
+
+                Category Breakdown
+
+            </h3>
+
+        `;
+
+
+        data.categories.forEach(
+            category => {
+
+                html += `
+
+                    <div class="category-item">
+
+                        <strong>
+
+                            ${category.name}
+
+                        </strong>
+
+                        :
+
+                        ₹${category.amount.toFixed(2)}
+
+                        <br>
+
+                        <small>
+
+                            ${category.percentage
+                                .toFixed(1)}%
+
+                            of total spending
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+        html += `
+
+            <div class="chart-container">
+                <h3>📊 Visual Spending Breakdown</h3>
+        `;
+
+        data.categories.forEach(category => {
+            html += `
+                <div class="chart-row">
+                    <div class="chart-label">
+                        <strong>${category.name}</strong>
+                        <span>₹${category.amount.toFixed(2)} (${category.percentage.toFixed(1)}%)</span>
+                    </div>
+                    <div class="chart-bar-background">
+                        <div class="chart-bar" style="width:${Math.min(category.percentage,100)}%;"></div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `</div>`;
+
+        html += `
+
+            <div class="recommendation">
+
+                <strong>
+
+                    💡 ARA Says
+
+                </strong>
+
+
+                <p>
+
+                    ${data.recommendation}
+
+                </p>
+
+            </div>
+
+        `;
+
+
+        analysis.innerHTML =
+            html;
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Error loading analysis:",
+            error
+        );
+
+    }
+
+}
+
+
+
+// ========================================
+// SET MONTHLY BUDGET
+// ========================================
+
+document
+    .getElementById("budgetForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const amount =
+                document
+                .getElementById("budget")
+                .value;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/budget",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                amount: amount
+
+                            })
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                document
+                    .getElementById(
+                        "budgetMessage"
+                    )
+                    .innerText =
+                    result.message;
+
+
+                if (response.ok) {
+
+                    document
+                        .getElementById(
+                            "budgetForm"
+                        )
+                        .reset();
+
+                    loadBudget();
+
+                    loadPrediction();
+
+                }
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                document
+                    .getElementById(
+                        "budgetMessage"
+                    )
+                    .innerText =
+                    "Something went wrong.";
+
+            }
+
+        }
+    );
+
+
+
+// ========================================
+// LOAD BUDGET
+// ========================================
+
+async function loadBudget() {
+
+    try {
+
+        const response =
+            await fetch("/budget");
+
+
+        const data =
+            await response.json();
+
+
+        document
+            .getElementById(
+                "budgetAmount"
+            )
+            .innerText =
+            Number(data.budget)
+                .toFixed(2);
+
+
+        document
+            .getElementById(
+                "budgetSpent"
+            )
+            .innerText =
+            Number(data.spent)
+                .toFixed(2);
+
+
+        document
+            .getElementById(
+                "budgetRemaining"
+            )
+            .innerText =
+            Number(data.remaining)
+                .toFixed(2);
+
+
+        document
+            .getElementById(
+                "budgetPercentage"
+            )
+            .innerText =
+            Number(data.percentage)
+                .toFixed(1);
+
+
+        document
+            .getElementById(
+                "daysRemaining"
+            )
+            .innerText =
+            data.days_remaining;
+
+
+        document
+            .getElementById(
+                "dailyLimit"
+            )
+            .innerText =
+            Number(data.daily_limit)
+                .toFixed(2);
+
+        document.getElementById("dashBudget").innerText = Number(data.budget).toFixed(2);
+        document.getElementById("dashSpent").innerText = Number(data.spent).toFixed(2);
+        document.getElementById("dashRemaining").innerText = Number(data.remaining).toFixed(2);
+        document.getElementById("dashDaily").innerText = Number(data.daily_limit).toFixed(2);
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Error loading budget:",
+            error
+        );
+
+    }
+
+}
+
+
+
+// ========================================
+// CAN I AFFORD IT
+// ========================================
+
+document
+    .getElementById("affordForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const amount =
+                Number(
+                    document
+                    .getElementById(
+                        "affordAmount"
+                    )
+                    .value
+                );
+
+
+            const resultBox =
+                document.getElementById(
+                    "affordResult"
+                );
+
+
+            if (amount <= 0) {
+
+                resultBox.innerHTML = `
+
+                    <div class="afford-result danger">
+
+                        ❌ Please enter a valid amount.
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/afford",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                amount: amount
+
+                            })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    resultBox.innerHTML = `
+
+                        <div class="afford-result danger">
+
+                            ❌ ${data.message}
+
+                        </div>
+
+                    `;
+
+
+                    return;
+
+                }
+
+
+                let resultClass =
+                    "safe";
+
+
+                let icon =
+                    "🟢";
+
+
+                if (
+                    data.status ===
+                    "warning"
+                ) {
+
+                    resultClass =
+                        "warning";
+
+                    icon =
+                        "🟡";
+
+                }
+
+
+                if (
+                    data.status ===
+                    "danger"
+                ) {
+
+                    resultClass =
+                        "danger";
+
+                    icon =
+                        "🔴";
+
+                }
+
+
+                resultBox.innerHTML = `
+
+                    <div class="afford-result
+                                ${resultClass}">
+
+
+                        <div style="
+                            font-size: 32px;
+                            margin-bottom: 10px;
+                        ">
+
+                            ${icon}
+
+                        </div>
+
+
+                        <div>
+
+                            ${data.message}
+
+                        </div>
+
+
+                        <br>
+
+
+                        <small>
+
+                            Remaining budget:
+
+                            ₹${Number(
+                                data.remaining
+                            ).toFixed(2)}
+
+                            <br><br>
+
+
+                            Days remaining:
+
+                            ${data.days_remaining}
+
+                            <br><br>
+
+
+                            Recommended daily spending:
+
+                            ₹${Number(
+                                data.daily_recommendation
+                            ).toFixed(2)}
+
+                        </small>
+
+
+                    </div>
+
+                `;
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                resultBox.innerHTML = `
+
+                    <div class="afford-result danger">
+
+                        ❌ Unable to check right now.
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+    );
+
+
+
+// ========================================
+// SPENDING PREDICTION
+// ========================================
+
+async function loadPrediction() {
+    try {
+        const response = await fetch("/prediction");
+        const data = await response.json();
+
+        document.getElementById("predictionSpent").innerText = Number(data.spent).toFixed(2);
+        document.getElementById("predictionAverage").innerText = Number(data.average_daily).toFixed(2);
+        document.getElementById("predictionDays").innerText = data.days_remaining;
+        document.getElementById("predictionTotal").innerText = Number(data.predicted_spending).toFixed(2);
+        document.getElementById("predictionBudget").innerText = Number(data.budget).toFixed(2);
+
+        const recommendation = document.getElementById("predictionRecommendation");
+        recommendation.innerText = "🤖 " + data.recommendation;
+        recommendation.classList.remove("prediction-safe", "prediction-danger");
+        if (data.status === "safe") recommendation.classList.add("prediction-safe");
+        if (data.status === "danger") recommendation.classList.add("prediction-danger");
+    } catch (error) {
+        console.error("Prediction error:", error);
+        document.getElementById("predictionRecommendation").innerText = "❌ Unable to load spending prediction.";
+    }
+}
+
+
+// ========================================
+// INITIAL LOAD
+// ========================================
+
+loadExpenses();
+
+loadAnalysis();
+
+loadBudget();
+loadPrediction();
+
+// ========================================
+// RESET MONTHLY BUDGET
+// ========================================
+
+async function resetBudget() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset your monthly budget?"
+    );
+
+    if (!confirmReset) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/reset-budget",
+            {
+                method: "DELETE"
+            }
+        );
+
+        const result = await response.json();
+
+        document
+            .getElementById("budgetMessage")
+            .innerText = result.message;
+
+        if (response.ok) {
+
+            document
+                .getElementById("budget")
+                .value = "";
+
+            document
+                .getElementById("affordResult")
+                .innerHTML = "";
+
+            loadBudget();
+            loadPrediction();
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Error resetting budget:",
+            error
+        );
+
+        document
+            .getElementById("budgetMessage")
+            .innerText =
+                "Something went wrong while resetting the budget.";
+
+    }
+}
+
+
+// ========================================
+// REGISTER SERVICE WORKER
+// ========================================
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker
+            .register("/static/service-worker.js")
+            .then(() => {
+
+                console.log(
+                    "ARA Service Worker registered successfully."
+                );
+
+            })
+            .catch(error => {
+
+                console.error(
+                    "Service Worker registration failed:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+
+
+</script>
+
+</body>
+
+</html>

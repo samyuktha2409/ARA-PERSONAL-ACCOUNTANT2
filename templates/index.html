@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#070d19">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>ARA - Intelligent Personal Finance &amp; Subscription Platform</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo">₹</div>
+        <div>
+            <h1>ARA Finance</h1>
+            <p>Personal Finance, Budgets &amp; Subscription Intelligence</p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+        <div id="topbarControls" class="topbar-controls hidden">
+            <input type="month" id="globalMonth" title="Select Analytics Month">
+            <span class="user-pill" id="userBadge">User</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadDemoData()">Load Demo Data</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#fff;border-color:#475569;" onclick="logoutUser()">Logout</button>
+        </div>
+    </div>
+</header>
+
+<!-- AUTH VIEW -->
+<main class="app-shell">
+    <section id="authSection" class="auth-wrapper">
+        <h2 style="margin-top:0;text-align:center;">Welcome to ARA Platform</h2>
+        <p style="text-align:center;color:var(--text-muted);font-size:14px;margin-bottom:20px;">
+            Track expenses, detect unusual spending, manage recurring subscriptions, and monitor budget alerts.
+        </p>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Sign In</button>
+            <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthMode('register')">Register</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginIdentifier">Username or Email</label>
+                <input type="text" id="loginIdentifier" placeholder="Enter username or email" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+            <p id="loginMsg" class="status-msg"></p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="e.g. alex_fin" required>
+                </div>
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" placeholder="e.g. Alex Kumar">
+                </div>
+                <div class="form-group full">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="alex@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regIncome">Monthly Income (₹)</label>
+                    <input type="number" id="regIncome" min="0" step="0.01" value="50000">
+                </div>
+                <div class="form-group">
+                    <label for="regSavings">Savings Goal (₹)</label>
+                    <input type="number" id="regSavings" min="0" step="0.01" value="10000">
+                </div>
+                <div class="form-group full">
+                    <label for="regPassword">Password (min 4 chars)</label>
+                    <input type="password" id="regPassword" minlength="4" placeholder="Create a password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account &amp; Start</button>
+            <p id="registerMsg" class="status-msg"></p>
+        </form>
+    </section>
+
+    <!-- MAIN APP VIEW -->
+    <section id="appSection" class="hidden">
+        <div id="topAlertBanner" class="alert-banner hidden">
+            <span id="topAlertText"></span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('budgets')">View Alerts</button>
+        </div>
+
+        <nav class="nav-tabs">
+            <button type="button" class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Analytics Dashboard</button>
+            <button type="button" class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')">💳 Transactions</button>
+            <button type="button" class="nav-btn" data-tab="budgets" onclick="switchTab('budgets')">
+                🎯 Budgets &amp; Alerts <span id="alertCountBadge" class="badge hidden">0</span>
+            </button>
+            <button type="button" class="nav-btn" data-tab="subscriptions" onclick="switchTab('subscriptions')">🔁 Subscriptions &amp; Savings</button>
+            <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')">👤 Financial Profile</button>
+        </nav>
+
+        <!-- TAB 1: ANALYTICS DASHBOARD -->
+        <div id="tab-dashboard" class="tab-panel">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Monthly Expenditure</div>
+                    <div class="kpi-value" id="kpiSpent">₹0.00</div>
+                    <div class="kpi-sub" id="kpiMom">vs previous month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Budget Remaining</div>
+                    <div class="kpi-value" id="kpiRemaining">₹0.00</div>
+                    <div class="kpi-sub" id="kpiBudgetPct">Set a budget to track</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Subscriptions</div>
+                    <div class="kpi-value" id="kpiSubsCost">₹0.00</div>
+                    <div class="kpi-sub" id="kpiSubsCount">0 active / mo</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Potential Savings</div>
+                    <div class="kpi-value" style="color:var(--success);" id="kpiSavings">₹0.00</div>
+                    <div class="kpi-sub" id="kpiSavingsAnnual">₹0.00 / year</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🍩 Category Breakdown</h3>
+                        <span class="pill pill-info" id="summaryMonthBadge">Current Month</span>
+                    </div>
+                    <div id="categoryDonutChart" class="chart-box"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Budget vs Actual Spend</h3>
+                    </div>
+                    <div id="budgetBarChart" class="chart-box"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 6-Month Expenditure Trend</h3>
+                    </div>
+                    <div id="trendChart" class="chart-box"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧾 Monthly Expenditure Summary</h3>
+                    </div>
+                    <div id="monthlySummaryBox"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🚨 Unusual Spending Patterns</h3>
+                        <span class="pill pill-warning" id="anomalyCountBadge">0 detected</span>
+                    </div>
+                    <div id="anomaliesList" class="item-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔮 Spend Forecast &amp; Affordability Check</h3>
+                    </div>
+                    <div id="predictionBox" style="margin-bottom:16px;"></div>
+                    <form id="affordForm" class="btn-row" style="align-items:center;">
+                        <input type="number" id="affordAmount" placeholder="Check purchase amount (₹)" min="1" step="0.01" style="flex:1;min-width:180px;" required>
+                        <button type="submit" class="btn btn-primary">Can I Afford It?</button>
+                    </form>
+                    <div id="affordResult" style="margin-top:12px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TRANSACTIONS -->
+        <div id="tab-transactions" class="tab-panel hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">➕ Record Transaction</h3>
+                    </div>
+                    <form id="txForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="txAmount">Amount</label>
+                                <input type="number" id="txAmount" min="0.01" step="0.01" placeholder="e.g. 450" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txDate">Date</label>
+                                <input type="date" id="txDate">
+                            </div>
+                            <div class="form-group full">
+                                <label for="txDescription">Description / Merchant</label>
+                                <input type="text" id="txDescription" placeholder="e.g. Swiggy biryani, BESCOM bill, Netflix" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txCategory">Category</label>
+                                <select id="txCategory">
+                                    <option value="Auto">Auto-Categorize</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="txMethod">Payment Method</label>
+                                <select id="txMethod">
+                                    <option value="UPI">UPI</option>
+                                    <option value="Card">Card</option>
+                                    <option value="NetBanking">NetBanking</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label class="checkbox-row">
+                                    <input type="checkbox" id="txRecurring">
+                                    <span>Mark as recurring transaction</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-secondary" onclick="suggestTxCategory()">🤖 Suggest Category</button>
+                            <button type="submit" class="btn btn-primary">Add Transaction</button>
+                        </div>
+                        <p id="txFormMsg" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📤 Upload CSV Transactions</h3>
+                        <a href="/api/transactions/sample-csv" class="btn btn-outline btn-sm">Download Sample CSV</a>
+                    </div>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+                        Upload bank or expense CSV files (<code>date, description, amount, category</code>). Blank categories are automatically classified into Food, Travel, Shopping, Utilities, or Entertainment.
+                    </p>
+                    <form id="csvUploadForm">
+                        <div class="form-group">
+                            <label for="csvFile">Select CSV File</label>
+                            <input type="file" id="csvFile" accept=".csv,text/csv" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload &amp; Auto-Categorize</button>
+                        <p id="csvMsg" class="status-msg"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📜 Transaction History</h3>
+                    <div class="btn-row" style="margin:0;">
+                        <select id="filterCategory" onchange="loadTransactions()" style="width:auto;">
+                            <option value="All">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="filterSearch" placeholder="Search description..." oninput="loadTransactions()" style="width:200px;">
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Method</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: BUDGETS & ALERTS -->
+        <div id="tab-budgets" class="tab-panel hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎯 Set Monthly &amp; Category Budget Limits</h3>
+                    </div>
+                    <form id="budgetsForm">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="budgetAll">Overall Monthly Budget</label>
+                                <input type="number" id="budgetAll" min="0" step="0.01" placeholder="e.g. 20000">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetFood">Food Limit</label>
+                                <input type="number" id="budgetFood" min="0" step="0.01" placeholder="e.g. 4000">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetTravel">Travel Limit</label>
+                                <input type="number" id="budgetTravel" min="0" step="0.01" placeholder="e.g. 2500">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetShopping">Shopping Limit</label>
+                                <input type="number" id="budgetShopping" min="0" step="0.01" placeholder="e.g. 5000">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetUtilities">Utilities Limit</label>
+                                <input type="number" id="budgetUtilities" min="0" step="0.01" placeholder="e.g. 3000">
+                            </div>
+                            <div class="form-group full">
+                                <label for="budgetEntertainment">Entertainment Limit</label>
+                                <input type="number" id="budgetEntertainment" min="0" step="0.01" placeholder="e.g. 1500">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Budget Limits</button>
+                        <p id="budgetsMsg" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔔 Budget &amp; Anomaly Alerts</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="markAllAlertsRead()">Mark All Read</button>
+                    </div>
+                    <div id="alertsList" class="item-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">⚖️ Actual Expenses vs Budget Limits</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scope / Category</th>
+                                <th>Budget Limit</th>
+                                <th>Actual Spent</th>
+                                <th>Remaining / Variance</th>
+                                <th>Utilization</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="budgetComparisonBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: SUBSCRIPTIONS & SAVINGS -->
+        <div id="tab-subscriptions" class="tab-panel hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">➕ Track Recurring Subscription</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="detectSubscriptions()">🔍 Auto-Detect from Transactions</button>
+                    </div>
+                    <form id="subForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="subName">Service Name</label>
+                                <input type="text" id="subName" placeholder="e.g. Netflix, Spotify, Gym" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subAmount">Amount</label>
+                                <input type="number" id="subAmount" min="1" step="0.01" placeholder="e.g. 649" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subCycle">Billing Cycle</label>
+                                <select id="subCycle">
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                    <option value="weekly">Weekly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subCategory">Category</label>
+                                <select id="subCategory">
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subUsage">Usage Frequency</label>
+                                <select id="subUsage">
+                                    <option value="high">High (Daily / Weekly)</option>
+                                    <option value="medium" selected>Medium (Occasional)</option>
+                                    <option value="low">Low (Rarely used)</option>
+                                    <option value="unused">Unused (Forgotten)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subLastUsed">Last Used Date</label>
+                                <input type="date" id="subLastUsed">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Subscription</button>
+                        <p id="subMsg" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💡 Potential Subscription Savings</h3>
+                        <span class="pill pill-safe" id="savingsSummaryPill">₹0.00 / mo</span>
+                    </div>
+                    <div id="subRecommendationsList" class="item-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📋 Tracked Subscriptions</h3>
+                </div>
+                <div id="subscriptionsList" class="item-list"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: FINANCIAL PROFILE -->
+        <div id="tab-profile" class="tab-panel hidden">
+            <div class="card" style="max-width:640px;">
+                <div class="card-header">
+                    <h3 class="card-title">👤 Financial Profile &amp; Preferences</h3>
+                </div>
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="profFullName">Full Name</label>
+                            <input type="text" id="profFullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profEmail">Email</label>
+                            <input type="email" id="profEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profIncome">Monthly Income</label>
+                            <input type="number" id="profIncome" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profSavings">Monthly Savings Goal</label>
+                            <input type="number" id="profSavings" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profCurrency">Currency Symbol</label>
+                            <select id="profCurrency">
+                                <option value="₹">₹ (INR)</option>
+                                <option value="$">$ (USD)</option>
+                                <option value="€">€ (EUR)</option>
+                                <option value="£">£ (GBP)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Save Profile</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadDemoData()">Load Demo Transactions &amp; Budgets</button>
+                    </div>
+                    <p id="profileMsg" class="status-msg"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- EDIT TRANSACTION MODAL -->
+<div id="editTxModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <h3 style="margin-top:0;">Edit Transaction</h3>
+        <form id="editTxForm">
+            <input type="hidden" id="editTxId">
+            <div class="form-group">
+                <label for="editTxAmount">Amount</label>
+                <input type="number" id="editTxAmount" min="0.01" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="editTxDesc">Description</label>
+                <input type="text" id="editTxDesc" required>
+            </div>
+            <div class="form-group">
+                <label for="editTxCat">Category</label>
+                <select id="editTxCat">
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editTxDate">Date</label>
+                <input type="date" id="editTxDate" required>
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-secondary" onclick="closeEditTxModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

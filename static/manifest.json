@@ -1,0 +1,22 @@
+{
+    "name": "ARA - Your Personal Accountant",
+    "short_name": "ARA",
+    "description": "AI-Based Financial Awareness and Smart Spending Recommendation System",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#111111",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/static/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
